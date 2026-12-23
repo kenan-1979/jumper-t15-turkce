@@ -36,7 +36,7 @@ Geri dönmek için resmî .bin dosyasını aynı yolla yazın. Seslerde İngiliz
 - Sayılar Türkçe sırayla okunur: "on iki virgül beş volt", "yüzde seksen", "bir dakika otuz saniye". Bunun için yukarıdaki yazılım gerekir, resmî EdgeTX'te Türkçe ses dili yoktur.
 - Açılışta kısa bir müzik ve "Hoş geldiniz" çalar.
 - Sesler **yapay zekâ ile üretilmiştir** (Supertonic 3 modeli). Açılış müziği bu proje için yapılmıştır.
-- "Jiroskop", "ekspo", "flap beş", "buji ısıtma" gibi bazı seyrek kelimelerin söylenişi kusurlu olabilir.
+
 
 ## Yazılım (yazilim/)
 - `t15-2.12.6-TR2.bin`: EdgeTX v2.12.6 (d218bfe), Türkçe menü ve Türkçe ses dili. Bir Jumper T15'e kuruldu. Gerçek uçuşta denenmedi.
@@ -56,4 +56,4 @@ make arm-none-eabi-configure && make -C arm-none-eabi firmware
 ## Ekranlar hakkında (ekranlar/WIDGETS/)
 EdgeTX 2.12 ile denendi. Klasörleri SD karttaki WIDGETS klasörüne kopyalayın, ekran ayarlarından tam ekran widget olarak ekleyin. 480x320 ekran içindir, telemetri ELRS/CRSF ve Betaflight'a göredir.
 
-Simülatörde test edildi, **gerçek uçuşta denenmedi**. Pil uyarısına ve eve dönüş okuna tek başına güvenmeyin.
+Simülatörde test edildi, **gerçek uçuşta denenmedi**
