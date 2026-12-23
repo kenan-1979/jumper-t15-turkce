@@ -1,16 +1,30 @@
 diff --git a/radio/src/CMakeLists.txt b/radio/src/CMakeLists.txt
-index 658034d..54e49a7 100644
+index 658034d..da42706 100644
 --- a/radio/src/CMakeLists.txt
 +++ b/radio/src/CMakeLists.txt
-@@ -2,7 +2,7 @@ include(CMakeForceCompiler)
+@@ -2,8 +2,8 @@ include(CMakeForceCompiler)
  include(Bitmaps)
  
  set(PCB_TYPES X9LITE X9LITES X7 XLITE XLITES X9D X9D+ X9E X10 X12S PL18 T15PRO T15H7 T18H7 ST16 PA01 TX15 TX16SMK3 T22 V12 GX15 GX10 H17 V15)
 -set(RADIO_LANGUAGES CN CZ DA DE EN ES FI FR HE HU IT JP KO NL PL PT RU SE SK TW UA)
+-set(TTS_LANGUAGES CN CZ DA DE EN ES FI FR HE HU IT JP KO NL PL PT RU SE SK TW UA)
 +set(RADIO_LANGUAGES CN CZ DA DE EN ES FI FR HE HU IT JP KO NL PL PT RU SE SK TR TW UA)
- set(TTS_LANGUAGES CN CZ DA DE EN ES FI FR HE HU IT JP KO NL PL PT RU SE SK TW UA)
++set(TTS_LANGUAGES CN CZ DA DE EN ES FI FR HE HU IT JP KO NL PL PT RU SE SK TR TW UA)
  
  set(PCB "X9D+" CACHE STRING "Radio type, one of: ${PCB_TYPES}")
+ set_property(CACHE PCB PROPERTY STRINGS ${PCB_TYPES})
+diff --git a/radio/src/gui/colorlcd/fonts.cpp b/radio/src/gui/colorlcd/fonts.cpp
+index 46e0133..c1f4de8 100644
+--- a/radio/src/gui/colorlcd/fonts.cpp
++++ b/radio/src/gui/colorlcd/fonts.cpp
+@@ -240,6 +240,7 @@ etxLvglFont* etxFonts[] = {
+   ru_fontTable,   // RU
+   en_fontTable,
+   en_fontTable,
++  en_fontTable,   // TR
+   tw_fontTable,   // TW
+   ua_fontTable,   // UA
+ };
 diff --git a/radio/src/translations/i18n/tr.h b/radio/src/translations/i18n/tr.h
 new file mode 100644
 index 0000000..e12a535
@@ -1459,7 +1473,7 @@ index 0000000..e12a535
 +#define TR_OPEN_QUICK_MENU        "Hızlı menüyü aç"
 +#define TR_QUICK_MENU_FAVORITES   "Hızlı menü favorileri"
 diff --git a/radio/src/translations/translations.cpp b/radio/src/translations/translations.cpp
-index 8d153fa..154de59 100644
+index 8d153fa..dce3929 100644
 --- a/radio/src/translations/translations.cpp
 +++ b/radio/src/translations/translations.cpp
 @@ -26,6 +26,8 @@
@@ -1471,3 +1485,179 @@ index 8d153fa..154de59 100644
  #elif defined(TRANSLATIONS_DA)
  #include "translations/i18n/da.h"
  #elif defined(TRANSLATIONS_SE)
+@@ -125,6 +127,7 @@ const LangStrings* const langStrings[] = {
+   &ruLangStrings,
+   &seLangStrings,
+   &enLangStrings,
++  &enLangStrings,  // TR: tek dilli derlemede
+   &twLangStrings,
+   &uaLangStrings,
+ };
+@@ -149,6 +152,7 @@ const LangStrings* const langStrings[] = {
+   &ruLangStrings,
+   &seLangStrings,
+   &enLangStrings,
++  &enLangStrings,  // TR: tek dilli derlemede
+   &enLangStrings,
+   &uaLangStrings,
+ };
+diff --git a/radio/src/translations/tts/tts.h b/radio/src/translations/tts/tts.h
+index 45bc356..90f3634 100644
+--- a/radio/src/translations/tts/tts.h
++++ b/radio/src/translations/tts/tts.h
+@@ -67,6 +67,7 @@ enum RadioLanguage {
+   LANG_RU,
+   LANG_SE,
+   LANG_SK,
++  LANG_TR,
+   LANG_TW,
+   LANG_UA,
+   LANG_COUNT
+@@ -91,6 +92,7 @@ extern const LanguagePack ptLanguagePack;
+ extern const LanguagePack ruLanguagePack;
+ extern const LanguagePack seLanguagePack;
+ extern const LanguagePack skLanguagePack;
++extern const LanguagePack trLanguagePack;
+ extern const LanguagePack twLanguagePack;
+ extern const LanguagePack uaLanguagePack;
+ extern const LanguagePack * const languagePacks[];
+@@ -117,6 +119,7 @@ const LanguagePack * const languagePacks[] = {
+   &ruLanguagePack,
+   &seLanguagePack,
+   &skLanguagePack,
++  &trLanguagePack,
+   &twLanguagePack,
+   &uaLanguagePack,
+   NULL
+diff --git a/radio/src/translations/tts/tts_tr.cpp b/radio/src/translations/tts/tts_tr.cpp
+new file mode 100644
+index 0000000..c292d7e
+--- /dev/null
++++ b/radio/src/translations/tts/tts_tr.cpp
+@@ -0,0 +1,126 @@
++/*
++ * Copyright (C) EdgeTX
++ *
++ * Based on code named
++ *   opentx - https://github.com/opentx/opentx
++ *   th9x - http://code.google.com/p/th9x
++ *   er9x - http://code.google.com/p/er9x
++ *   gruvin9x - http://code.google.com/p/gruvin9x
++ *
++ * License GPLv2: http://www.gnu.org/licenses/gpl-2.0.html
++ *
++ * This program is free software; you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License version 2 as
++ * published by the Free Software Foundation.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ */
++
++#include "edgetx.h"
++
++enum TurkishPrompts {
++  TR_PROMPT_NUMBERS_BASE = 0,
++  TR_PROMPT_ZERO = TR_PROMPT_NUMBERS_BASE + 0,        // 0-99
++  TR_PROMPT_HUNDRED = TR_PROMPT_NUMBERS_BASE + 100,   // yuz, iki yuz .. dokuz yuz
++  TR_PROMPT_THOUSAND = TR_PROMPT_NUMBERS_BASE + 109,  // bin
++  TR_PROMPT_MINUS = TR_PROMPT_NUMBERS_BASE + 111,     // eksi
++  TR_PROMPT_POINT_BASE = 167,                         // virgul sifir .. virgul dokuz
++};
++
++// Turkce'de birimler cogul eki almaz
++
++I18N_PLAY_FUNCTION(tr, pushUnit, uint8_t unit)
++{
++  PUSH_UNIT_PROMPT(unit, 1);
++}
++
++I18N_PLAY_FUNCTION(tr, playNumber, getvalue_t number, uint8_t unit, uint8_t att)
++{
++  // "yuzde seksen": yuzde sayidan once soylenir
++  if (unit == UNIT_PERCENT) {
++    tr_pushUnit(unit, id, fragmentVolume);
++    unit = 0;
++  }
++
++  if (number < 0) {
++    PUSH_NUMBER_PROMPT(TR_PROMPT_MINUS);
++    number = -number;
++  }
++
++  int8_t mode = MODE(att);
++  if (mode > 0) {
++    if (mode == 2) {
++      number /= 10;
++    }
++    div_t qr = div((int)number, 10);
++    if (qr.rem) {
++      PLAY_NUMBER(qr.quot, 0, 0);
++      PUSH_NUMBER_PROMPT(TR_PROMPT_POINT_BASE + qr.rem);
++      number = -1;
++    }
++    else {
++      number = qr.quot;
++    }
++  }
++
++  if (number >= 1000) {
++    // "bir bin" degil "bin"
++    if (number >= 2000) {
++      PLAY_NUMBER(number / 1000, 0, 0);
++    }
++    PUSH_NUMBER_PROMPT(TR_PROMPT_THOUSAND);
++    number %= 1000;
++    if (number == 0)
++      number = -1;
++  }
++  if (number >= 100) {
++    PUSH_NUMBER_PROMPT(TR_PROMPT_HUNDRED + (number / 100) - 1);
++    number %= 100;
++    if (number == 0)
++      number = -1;
++  }
++  if (number >= 0) {
++    PUSH_NUMBER_PROMPT(TR_PROMPT_ZERO + number);
++  }
++
++  if (unit) {
++    tr_pushUnit(unit, id, fragmentVolume);
++  }
++}
++
++I18N_PLAY_FUNCTION(tr, playDuration, int seconds PLAY_DURATION_ATT)
++{
++  if (seconds == 0) {
++    PLAY_NUMBER(seconds, 0, 0);
++    return;
++  }
++
++  if (seconds < 0) {
++    PUSH_NUMBER_PROMPT(TR_PROMPT_MINUS);
++    seconds = -seconds;
++  }
++
++  if (IS_PLAY_LONG_TIMER()) {
++    seconds += 30;
++  }
++
++  int hours = seconds / 3600;
++  seconds = seconds % 3600;
++  int minutes = seconds / 60;
++  seconds = seconds % 60;
++
++  if (hours > 0 || IS_PLAY_TIME()) {
++    PLAY_NUMBER(hours, UNIT_HOURS, 0);
++  }
++  if (minutes > 0) {
++    PLAY_NUMBER(minutes, UNIT_MINUTES, 0);
++  }
++  if (!IS_PLAY_LONG_TIMER() && seconds > 0) {
++    PLAY_NUMBER(seconds, UNIT_SECONDS, 0);
++  }
++}
++
++LANGUAGE_PACK_DECLARE(tr, "Türkçe");
