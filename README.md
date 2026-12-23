@@ -17,13 +17,14 @@ T15 Pro ve T15 H7'ye **yüklemeyin**, işlemcileri farklıdır.
 
 ## Yazılım (yazilim/)
 - EdgeTX v2.12.6 (d218bfe) için Türkçe menü. Sesli anonslar İngilizcedir.
-- Hazır .bin dosyası, gerçek kumandada denendikten sonra eklenecek. O zamana kadar aşağıdaki gibi derleyebilirsiniz.
+- `t15-2.12.6-TR.bin`: hazır yazılım. Bir Jumper T15'e kuruldu, açıldı ve menüler Türkçe geldi. Gerçek uçuşta denenmedi.
+- SHA-256: `3365cc75b1f19c9a41bdc02041374ab560a06994df6f560c1fc9ff55eaddb131`
 - `turkce-2.12.6.patch`: kaynak koddaki bütün değişiklikler. `tr.h`: Türkçe metinler.
 - Lisans: GPL v2 (LICENSE-GPL2.txt).
 
 ### Kurulum
 1. Modellerinizi ve RADIO klasörünü yedekleyin. Önce resmî 2.12.6'yı kurun.
-2. Derlediğiniz .bin dosyasını SD karttaki FIRMWARE klasörüne koyun.
+2. `t15-2.12.6-TR.bin` dosyasını SD karttaki FIRMWARE klasörüne koyun.
 3. Kumanda kapalıyken T1 ve T2'yi ortaya itip POWER'a basın, Write Firmware ile dosyayı yazın.
 4. **Pervaneler sökülüyken** bütün kanalları, anahtarları ve failsafe'i kontrol edin.
 
